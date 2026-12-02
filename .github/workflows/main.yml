@@ -10,7 +10,7 @@ jobs:
   dsp-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build and run C++ DSP tests
         run: make -C engine test
 
@@ -18,14 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     needs: dsp-tests
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ''   # the default 'tools' package no longer exists and breaks the step
 
       - name: Install SDK platform, NDK and CMake
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;26.1.10909125" "cmake;3.22.1"
