@@ -142,8 +142,8 @@ fun StudioScreen(vm: StudioViewModel = viewModel()) {
                         onClick = { vm.togglePlay() }, enabled = vm.hasTrack,
                         colors = ButtonDefaults.buttonColors(containerColor = Crimson),
                     ) { Text(if (vm.playing) "Pause" else "Play") }
-                    FilterChip(selected = !vm.showAfter, onClick = { vm.setShowAfter(false) }, enabled = vm.hasTrack, label = { Text("Before") })
-                    FilterChip(selected = vm.showAfter, onClick = { vm.setShowAfter(true) }, enabled = vm.hasProcessed, label = { Text("After") })
+                    FilterChip(selected = !vm.showAfter, onClick = { vm.switchView(false) }, enabled = vm.hasTrack, label = { Text("Before") })
+                    FilterChip(selected = vm.showAfter, onClick = { vm.switchView(true) }, enabled = vm.hasProcessed, label = { Text("After") })
                     Text(
                         "${fmt(vm.fraction * vm.shownSeconds)} / ${fmt(vm.shownSeconds)}",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
