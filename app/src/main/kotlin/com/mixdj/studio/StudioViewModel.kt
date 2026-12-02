@@ -174,7 +174,7 @@ class StudioViewModel(app: Application) : AndroidViewModel(app) {
         peaks = computePeaks(p.data)
     }
 
-    fun setShowAfter(after: Boolean) {
+    fun switchView(after: Boolean) {
         val p = (if (after) processed else original) ?: return
         val wasPlaying = player.playing
         showAfter = after
